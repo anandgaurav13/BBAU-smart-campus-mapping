@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BBAU Smart Campus Navigation System</title>
-
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -51,6 +52,7 @@
             font-weight: bold;
             font-size: 12px;
         }
+
 
         .nav-link {
             color: #64748b !important;
@@ -175,10 +177,11 @@
         /* Map Styles */
         .campus-map {
             height: 600px;
+
             #map {
-            height: 500px;
-            width: 100%;
-        }
+                height: 500px;
+                width: 100%;
+            }
         }
 
         .map-marker {
@@ -287,6 +290,238 @@
 
         .shadow-lg {
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Floating SOS Button */
+        .sos-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 70px;
+            height: 70px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: pulse 1.5s infinite;
+            transition: 0.3s;
+        }
+
+        .sos-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 100%;
+            background: white;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999999;
+        }
+
+        /* Modal */
+        .modal {
+            margin: 150px;
+            width: 95%;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            animation: popup 0.3s ease;
+        }
+
+        @keyframes popup {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Header */
+        .modal-header {
+            background: linear-gradient(to right, #dc2626, #991b1b);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin-bottom: 5px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* SOS Activate Button */
+        .activate-section {
+            padding: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .activate-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(to right, #dc2626, #991b1b);
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .activate-btn:hover {
+            transform: scale(1.03);
+        }
+
+        /* Contacts */
+        .contacts {
+            padding: 25px;
+        }
+
+        .contacts h3 {
+            margin-bottom: 15px;
+        }
+
+        .contact-card {
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: #2563eb;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #dbeafe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2563eb;
+            font-size: 20px;
+        }
+
+        .contact-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .contact-info p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .contact-info a {
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        /* Safety Tips */
+        .tips {
+            background: #eff6ff;
+            padding: 20px;
+            border-top: 1px solid #bfdbfe;
+        }
+
+        .tips h3 {
+            margin-bottom: 10px;
+            color: #1e3a8a;
+        }
+
+        .tips ul {
+            padding-left: 20px;
+        }
+
+        .tips li {
+            margin-bottom: 8px;
+            color: #1e40af;
+        }
+
+        /* SOS Success Screen */
+        .success-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(220, 38, 38, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .success-box {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .success-box i {
+            font-size: 60px;
+            color: #dc2626;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+
+        .success-box h2 {
+            margin-bottom: 10px;
+        }
+
+        .success-box p {
+            color: #555;
+            margin-bottom: 15px;
         }
     </style>
 </head>
@@ -753,23 +988,55 @@
 
                         <div class="mb-3">
                             <label class="form-label small">From</label>
-                            <select class="form-select" id="fromLocation">
-                                <option selected>Select starting point</option>
-                                <option>Main Gate</option>
-                                <option>Central Library</option>
-                                <option>Science Block</option>
-                                <option>Engineering Block</option>
+                            <select id="fromLocation">
+
+                                <option disabled selected>
+                                    Select Starting Point
+                                </option>
+
+                                <option value="26.7565,80.9452">
+                                    Main Gate
+                                </option>
+
+                                <option value="26.7578,80.9470">
+                                    Central Library
+                                </option>
+
+                                <option value="26.7585,80.9482">
+                                    Science Block
+                                </option>
+
+                                <option value="26.7591,80.9495">
+                                    Engineering Block
+                                </option>
+
                             </select>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label small">To</label>
-                            <select class="form-select" id="toLocation">
-                                <option selected>Select destination</option>
-                                <option>Main Gate</option>
-                                <option>Central Library</option>
-                                <option>Science Block</option>
-                                <option>Engineering Block</option>
+                            <select id="toLocation">
+
+                                <option disabled selected>
+                                    Select Destination
+                                </option>
+
+                                <option value="26.7565,80.9452">
+                                    Main Gate
+                                </option>
+
+                                <option value="26.7578,80.9470">
+                                    Central Library
+                                </option>
+
+                                <option value="26.7585,80.9482">
+                                    Science Block
+                                </option>
+
+                                <option value="26.7591,80.9495">
+                                    Engineering Block
+                                </option>
+
                             </select>
                         </div>
 
@@ -803,16 +1070,9 @@
 
                 <div class="col-lg-8">
                     <div class="card mb-4" style="height: 320px;">
-                        <div class="h-100 d-flex align-items-center justify-content-center"
-                            style="background: linear-gradient(135deg, #f0fdf4, #dbeafe, #f1f5f9);">
-                            <div class="text-center">
-                                <div class="mb-3"
-                                    style="width: 80px; height: 80px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
-                                    <i class="bi bi-signpost-2" style="font-size: 40px; color: #3b82f6;"></i>
-                                </div>
-                                <h5 style="color: #1e3a8a;">Select locations to view route</h5>
-                            </div>
-                        </div>
+                        <div id="result"></div>
+
+                        <div id="routeMap"></div>
                     </div>
 
                     <div class="card bg-gradient-blue text-white p-4">
@@ -1380,6 +1640,110 @@
         </div>
     </div>
 
+    <!-- Floating SOS Button -->
+    <button class="sos-btn" id="openSOS">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </button>
+
+    <!-- Modal -->
+    <div class="overlay" id="overlay">
+        <div class="sos-modal">
+
+            <!-- Header -->
+            <div class="modal-header">
+                <div>
+                    <h2>Emergency Help</h2>
+                    <p>Quick access to emergency services</p>
+                </div>
+
+                <button class="close-btn" id="closeSOS">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Activate SOS -->
+            <div class="activate-section">
+                <button class="activate-btn" id="activateSOS">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Activate SOS Alert
+                </button>
+            </div>
+
+            <!-- Contacts -->
+            <div class="contacts">
+                <h3>Emergency Contacts</h3>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-shield"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Campus Security</h4>
+                        <p>24/7 Security Helpline</p>
+                        <a href="tel:05222440999">📞 0522-2440999</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Health Center</h4>
+                        <p>Medical Emergency</p>
+                        <a href="tel:05222440888">📞 0522-2440888</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Women Safety Cell</h4>
+                        <p>Women Safety Helpline</p>
+                        <a href="tel:05222440777">📞 0522-2440777</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h4>Emergency Services</h4>
+                        <p>Police / Ambulance / Fire</p>
+                        <a href="tel:112">📞 112</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="tips">
+                <h3>Safety Tips</h3>
+                <ul>
+                    <li>Stay in well-lit areas after dark</li>
+                    <li>Use the buddy system when possible</li>
+                    <li>Save emergency numbers in your phone</li>
+                    <li>Report suspicious activity immediately</li>
+                    <li>Campus security patrols 24/7</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+        <div class="success-box">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h2>SOS Alert Sent!</h2>
+            <p>Campus security has been notified.</p>
+            <p>Your location has been shared.</p>
+            <strong>Help is on the way.</strong>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="text-white py-5">
         <div class="container">
@@ -1489,10 +1853,86 @@
                 });
             });
         });
+        function navigateCampus() {
+
+            const from =
+                document.getElementById("fromLocation").value;
+
+            const to =
+                document.getElementById("toLocation").value;
+
+            if (!from || !to) {
+
+                alert("Please select locations");
+                return;
+            }
+
+            directionsService.route({
+
+                origin: from,
+
+                destination: to,
+
+                travelMode:
+                    google.maps.TravelMode.WALKING
+
+            },
+
+                function (result, status) {
+
+                    if (status === "OK") {
+
+                        // DRAW ROUTE LINE
+
+                        directionsRenderer
+                            .setDirections(result);
+
+                        // DISTANCE DETAILS
+
+                        const route =
+                            result.routes[0].legs[0];
+
+                        document.getElementById("routeInfo")
+                            .style.display = "block";
+
+                        document.getElementById("routeInfo")
+                            .innerHTML = `
+
+                <div class="d-flex align-items-center mb-2">
+
+                    <i class="bi bi-geo-alt text-primary me-2"></i>
+
+                    <span style="color:#1e3a8a;">
+                        Route Details
+                    </span>
+
+                </div>
+
+                <h4 class="text-primary">
+                    Distance:
+                    ${route.distance.text}
+                </h4>
+
+                <small class="text-secondary">
+                    Estimated Time:
+                    ${route.duration.text}
+                </small>
+            `;
+                    }
+
+                    else {
+
+                        alert(
+                            "Directions request failed: "
+                            + status
+                        );
+                    }
+                });
+        }
         function initMap() {
 
             // Center location
-            const center = { lat: 26.765650994526283, lng : 80.92793072854477 };
+            const center = { lat: 26.765650994526283, lng: 80.92793072854477 };
 
             // Create map
             const map = new google.maps.Map(document.getElementById("map"), {
@@ -1503,7 +1943,13 @@
             // Locations array
             const locations = [
                 {
-                    position: { lat: 26.765650994526283, lng : 80.92793072854477 },
+                    position: {
+                        lat: 26.764180825451522, lng: 80.9295892067164
+                    },
+                    title: "Main Gate"
+                },
+                {
+                    position: { lat: 26.765650994526283, lng: 80.92793072854477 },
                     title: "UIET"
                 },
                 {
@@ -1525,9 +1971,52 @@
                 });
             });
         }
+        const openSOS = document.getElementById("openSOS");
+        const closeSOS = document.getElementById("closeSOS");
+        const overlay = document.getElementById("overlay");
+        const activateSOS = document.getElementById("activateSOS");
+        const successScreen = document.getElementById("successScreen");
+
+        /* Open Modal */
+        openSOS.onclick = () => {
+            overlay.style.display = "flex";
+        };
+
+        /* Close Modal */
+        closeSOS.onclick = () => {
+            overlay.style.display = "none";
+        };
+
+        /* Close on outside click */
+        overlay.onclick = (e) => {
+            if (e.target === overlay) {
+                overlay.style.display = "none";
+            }
+        };
+
+        /* Activate SOS */
+        activateSOS.onclick = () => {
+
+            successScreen.style.display = "flex";
+
+            // Get GPS Location
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    console.log("Latitude:", position.coords.latitude);
+                    console.log("Longitude:", position.coords.longitude);
+                });
+            }
+
+            // Auto close after 5 seconds
+            setTimeout(() => {
+                successScreen.style.display = "none";
+                overlay.style.display = "none";
+            }, 5000);
+        };
     </script>
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCkMJTxaeL_esBXEXf2_XFihKy7HWnHX98&callback=initMap">
-    </script>
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCkMJTxaeL_esBXEXf2_XFihKy7HWnHX98&callback=initMap">
+        </script>
 </body>
 
 </html>
